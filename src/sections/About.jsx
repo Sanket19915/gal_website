@@ -2,7 +2,7 @@ export default function About() {
   return (
     <section className="intro" id="about" aria-labelledby="about-title">
       <p className="section-label">Our approach</p>
-      <div className="intro-content">
+      <div className="intro-content" data-reveal>
         <h2 id="about-title">Clear thinking.<br />Careful execution.</h2>
         <div className="intro-text">
           <p>Good software starts with understanding the business behind it.</p>

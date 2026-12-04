@@ -4,7 +4,7 @@ export default function Contact() {
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
       <p className="section-label">Let’s talk</p>
-      <div className="contact-content">
+      <div className="contact-content" data-reveal>
         <h2 id="contact-title">Have something<br />in mind?</h2>
         <div className="contact-detail">
           <p>Tell us what you’re working on.<br />We’ll figure out the next step together.</p>

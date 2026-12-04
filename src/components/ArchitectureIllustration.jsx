@@ -1,6 +1,6 @@
 export default function ArchitectureIllustration() {
   return (
-    <figure className="architecture-illustration">
+    <figure className="architecture-illustration" data-reveal>
       <img
         src={`${import.meta.env.BASE_URL}software-architecture.svg`}
         alt="Software architecture illustration showing application code connected to an API and database."

@@ -2,7 +2,7 @@ import { services } from '../data/site.js';
 
 function ServiceCard({ service }) {
   return (
-    <article className="service-row">
+    <article className="service-row" data-reveal>
       <div className="service-info">
         <h3>{service.title}</h3>
       </div>
@@ -17,9 +17,9 @@ function ServiceCard({ service }) {
 export default function Services() {
   return (
     <section className="services" id="services" aria-labelledby="services-title">
-      <div className="services-heading">
+      <div className="services-heading" data-reveal>
         <div><p className="section-label">What we do</p><h2 id="services-title">The right tools.<br />For the real world.</h2></div>
-        <p>A new product, a better website, or a tool your team actually needs. Here’s where we can help.</p>
+        <p>A new product, a better website, or AI connected to the tools your team already uses. Here’s where we can help.</p>
       </div>
       <div className="service-list">
         {services.map((service) => <ServiceCard key={service.title} service={service} />)}

@@ -24,6 +24,12 @@ export const services = [
     detail: 'Business tools & platforms',
   },
   {
+    title: 'AI integration & automation',
+    label: 'AI & automation',
+    text: 'Connect AI to your existing products and business tools. Build assistants that work with your documents, make information easier to find, and automate repetitive tasks.',
+    detail: 'AI assistants · Document search · Workflow automation',
+  },
+  {
     title: 'IT services',
     text: 'Reliable technology support to keep your business moving forward.',
     detail: 'Technology support',
