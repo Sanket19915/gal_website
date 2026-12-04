@@ -7,6 +7,10 @@ export default function Brand({ footer = false }) {
         className={`brand-logo${footer ? ' footer-logo' : ''}`}
         src={company.logo}
         alt={company.legalName}
+        width="2000"
+        height="720"
+        loading={footer ? 'lazy' : undefined}
+        decoding="async"
       />
     </a>
   );

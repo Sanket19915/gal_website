@@ -7,9 +7,9 @@ export default function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-layout">
         <div className="hero-copy">
-          <p className="hero-kicker">Thought through. Built to work.</p>
+          <p className="hero-kicker">Software development &amp; AI integration</p>
           <TypingHeadline />
-          <p className="hero-lede">Apps, websites, custom software and practical AI.<br className="hero-desktop-break" /> Carefully made for the way your business works.</p>
+          <p className="hero-lede">Mobile apps, websites and custom software.<br className="hero-desktop-break" /> Practical AI, built around your business.</p>
           <div className="hero-actions">
             <a className="button button-primary" href={contactHref}>Discuss your project</a>
             <a className="text-link" href="#services">Explore our services</a>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://galactictech.in/sitemap.xml

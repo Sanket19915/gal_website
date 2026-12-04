@@ -2,7 +2,7 @@ import { services } from '../data/site.js';
 
 function ServiceCard({ service }) {
   return (
-    <article className="service-row" data-reveal>
+    <article className="service-row" id={service.id} data-reveal>
       <div className="service-info">
         <h3>{service.title}</h3>
       </div>

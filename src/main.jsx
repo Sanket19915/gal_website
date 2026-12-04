@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './styles.css';
 
@@ -19,8 +19,15 @@ if (navigation?.type === 'reload') {
   window.addEventListener('pageshow', scrollToTop, { once: true });
 }
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+const application = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+
+if (root.firstElementChild) {
+  hydrateRoot(root, application);
+} else {
+  createRoot(root).render(application);
+}

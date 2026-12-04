@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 
 const firstLine = 'Good ideas.';
 const secondLine = 'Built properly.';
 const totalCharacters = firstLine.length + secondLine.length;
 
 export default function TypingHeadline() {
-  const [characters, setCharacters] = useState(0);
+  // The full headline is readable in pre-rendered HTML, before JavaScript loads.
+  const [characters, setCharacters] = useState(totalCharacters);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let timer;
     let position = 0;
@@ -31,6 +32,7 @@ export default function TypingHeadline() {
     if (reducedMotion.matches) {
       finishForReducedMotion();
     } else {
+      setCharacters(0);
       timer = window.setTimeout(typeNextCharacter, 200);
     }
 

@@ -6,6 +6,7 @@ export default function ArchitectureIllustration() {
         alt="Software architecture illustration showing application code connected to an API and database."
         width="560"
         height="460"
+        decoding="async"
       />
       <figcaption>Thoughtful interfaces. Connected systems.</figcaption>
     </figure>
