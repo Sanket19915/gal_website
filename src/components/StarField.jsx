@@ -31,11 +31,14 @@ export default function StarField() {
     let height = 0;
     let pixelRatio = 1;
     let lastDraw = -Infinity;
+    let started = false;
+    let idleCallback = 0;
+    let startTimer = 0;
 
     function render(time) {
       const nextWidth = window.innerWidth;
       const nextHeight = window.innerHeight;
-      const nextRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const nextRatio = Math.min(window.devicePixelRatio || 1, nextWidth <= 680 ? 1.5 : 2);
 
       if (width !== nextWidth || height !== nextHeight || pixelRatio !== nextRatio) {
         width = nextWidth;
@@ -90,8 +93,9 @@ export default function StarField() {
       frame = 0;
       if (document.hidden) return;
 
-      // Slow glints need only 30 frames per second; motion preferences stop the loop.
-      if (time - lastDraw >= 1000 / 30 || reducedMotion.matches) {
+      // Decorative motion uses less work on mobile and starts after the page is ready.
+      const interval = 1000 / (width <= 680 ? 18 : 30);
+      if (time - lastDraw >= interval || reducedMotion.matches) {
         render(time);
         lastDraw = time;
       }
@@ -100,7 +104,7 @@ export default function StarField() {
     }
 
     function scheduleDraw() {
-      if (!frame) frame = window.requestAnimationFrame(draw);
+      if (started && !frame) frame = window.requestAnimationFrame(draw);
     }
 
     function handleScroll() {
@@ -124,14 +128,29 @@ export default function StarField() {
       }
     }
 
+    function start() {
+      if (started) return;
+      started = true;
+      scheduleDraw();
+    }
+
+    function scheduleStart() {
+      if ('requestIdleCallback' in window) idleCallback = window.requestIdleCallback(start, { timeout: 1200 });
+      else startTimer = window.setTimeout(start, 300);
+    }
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', scheduleDraw);
     reducedMotion.addEventListener('change', handleMotionChange);
     document.addEventListener('visibilitychange', handleVisibility);
-    scheduleDraw();
+    if (document.readyState === 'complete') scheduleStart();
+    else window.addEventListener('load', scheduleStart, { once: true });
 
     return () => {
       window.cancelAnimationFrame(frame);
+      if (idleCallback) window.cancelIdleCallback(idleCallback);
+      window.clearTimeout(startTimer);
+      window.removeEventListener('load', scheduleStart);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', scheduleDraw);
       reducedMotion.removeEventListener('change', handleMotionChange);

@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './styles.css';
+import { getPageForPath } from './lib/routes.js';
 
 // Refresh starts at the hero; opening a section link directly still honors its hash.
 const navigation = performance.getEntriesByType('navigation')[0];
@@ -22,7 +23,7 @@ if (navigation?.type === 'reload') {
 const root = document.getElementById('root');
 const application = (
   <StrictMode>
-    <App />
+    <App page={getPageForPath(window.location.pathname)} />
   </StrictMode>
 );
 

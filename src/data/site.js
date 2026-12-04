@@ -1,9 +1,11 @@
+import { serviceDetails } from './serviceDetails.js';
+
 export const company = {
   name: 'Galactic TechWorks',
   url: 'https://galactictech.in/',
   legalName: 'Galactic TechWorks Pvt. Ltd.',
   email: 'ops@galactictech.in',
-  logo: `${import.meta.env.BASE_URL}galactic-logo.png`,
+  logo: `${import.meta.env.BASE_URL}galactic-logo-200.webp`,
 };
 
 export const contactHref = `mailto:${company.email}`;
@@ -40,4 +42,8 @@ export const services = [
     text: 'Reliable technology support to keep your business moving forward.',
     detail: 'Technology support',
   },
-];
+].map((service) => ({
+  ...service,
+  path: service.id === 'ai-integration-automation' ? 'ai-integration' : service.id,
+  ...serviceDetails[service.id],
+}));

@@ -1,6 +1,7 @@
 import { contactHref, services } from '../data/site.js';
 import ArchitectureIllustration from '../components/ArchitectureIllustration.jsx';
 import TypingHeadline from '../components/TypingHeadline.jsx';
+import { serviceHref } from '../lib/routes.js';
 
 export default function Hero() {
   return (
@@ -18,7 +19,7 @@ export default function Hero() {
         <ArchitectureIllustration />
       </div>
       <div className="hero-capabilities" aria-label="Our capabilities">
-        {services.map((service) => <span key={service.title}>{service.label || service.title}</span>)}
+        {services.map((service) => <a key={service.title} href={serviceHref(service)}>{service.label || service.title}</a>)}
       </div>
     </section>
   );

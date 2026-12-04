@@ -6,8 +6,10 @@ import Services from './sections/Services.jsx';
 import Contact from './sections/Contact.jsx';
 import useScrollReveal from './hooks/useScrollReveal.js';
 import StarField from './components/StarField.jsx';
+import ServicePage from './pages/ServicePage.jsx';
+import NotFound from './pages/NotFound.jsx';
 
-export default function App() {
+export default function App({ page = { type: 'home', path: '/' } }) {
   useScrollReveal();
 
   return (
@@ -16,10 +18,9 @@ export default function App() {
       <a className="skip-link" href="#top">Skip to content</a>
       <Header />
       <main id="top" tabIndex={-1}>
-        <Hero />
-        <About />
-        <Services />
-        <Contact />
+        {page.type === 'home' ? <><Hero /><About /><Services /><Contact /></>
+          : page.type === 'service' ? <ServicePage service={page.service} />
+            : <NotFound />}
       </main>
       <Footer />
     </>

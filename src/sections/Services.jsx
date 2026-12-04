@@ -1,10 +1,11 @@
 import { services } from '../data/site.js';
+import { serviceHref } from '../lib/routes.js';
 
 function ServiceCard({ service }) {
   return (
     <article className="service-row" id={service.id} data-reveal>
       <div className="service-info">
-        <h3>{service.title}</h3>
+        <h3><a href={serviceHref(service)}>{service.title}</a></h3>
       </div>
       <div className="service-description">
         <p>{service.text}</p>

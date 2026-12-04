@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/dm-sans-latin-v17.woff2') format('woff2');
+}
+
 :root {
   font-family: 'DM Sans', sans-serif;
   color: #141719;
@@ -116,7 +124,8 @@ h1, h2, h3, p { margin: 0; }
   color: #535c60;
   font-size: 14px;
 }
-.hero-capabilities span + span { border-left: 1px solid var(--dark-line); padding-left: 28px; }
+.hero-capabilities > * + * { border-left: 1px solid var(--dark-line); padding-left: 28px; }
+.hero-capabilities a:hover, .service-info a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
 .intro, .services { color: var(--ink); padding: 100px max(var(--gutter), calc((100% - var(--content)) / 2)); }
 .section-label { font-size: 14px; line-height: 1.5; font-weight: 500; }
@@ -154,6 +163,37 @@ h2 { font-size: clamp(40px, 4.5vw, 64px); font-weight: 500; line-height: 1.08; l
 .legal, .copyright { color: var(--muted); font-size: 13px; line-height: 1.7; }
 .legal { justify-self: end; }
 
+.detail-hero, .detail-scope, .detail-approach, .detail-questions, .related-services, .not-found { padding-left: max(var(--gutter), calc((100% - var(--content)) / 2)); padding-right: max(var(--gutter), calc((100% - var(--content)) / 2)); }
+.detail-hero { padding-top: 28px; padding-bottom: 64px; }
+.breadcrumbs { font-size: 14px; color: var(--muted); margin-bottom: 38px; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.breadcrumbs li + li::before { content: '/'; padding-right: 12px; color: #84939a; }
+.breadcrumbs a { text-decoration: underline; text-underline-offset: 4px; }
+.detail-hero h1, .not-found h1 { max-width: 1050px; margin: 22px 0 28px; font-size: clamp(48px, 6.4vw, 90px); line-height: 1.06; font-weight: 500; letter-spacing: -.06em; }
+.detail-summary { max-width: 760px; font-size: 21px; line-height: 1.7; color: #535c60; }
+.detail-scope { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; padding-bottom: 72px; }
+.detail-scope h2, .detail-approach h2, .detail-questions h2, .related-services h2 { font-size: clamp(30px, 3vw, 42px); }
+.detail-scenarios { margin-top: 32px; }
+.detail-scenarios article { border-top: 1px solid var(--light-line); padding: 26px 0; }
+.detail-scenarios h3, .approach-columns h3 { font-size: 22px; line-height: 1.35; letter-spacing: -.025em; font-weight: 500; margin-bottom: 12px; }
+.detail-scenarios p, .approach-columns p, .project-brief p, .project-brief li, .detail-questions details p { color: #535c60; font-size: 16px; line-height: 1.8; }
+.project-brief { align-self: start; padding: 28px; border-left: 2px solid #7eb6ce; background: #eaf0f2; }
+.project-brief h2 { margin: 22px 0; font-size: 36px; }
+.project-brief ul { margin: 20px 0 26px; padding-left: 20px; }
+.project-brief li { margin-bottom: 8px; }
+.detail-approach { padding-top: 48px; padding-bottom: 64px; border-top: 1px solid var(--light-line); }
+.detail-approach h2 { margin-top: 20px; }
+.approach-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 36px; }
+.detail-questions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; padding-bottom: 64px; }
+.detail-questions details { border-top: 1px solid var(--light-line); padding: 22px 0; }
+.detail-questions summary { cursor: pointer; font-size: 18px; font-weight: 500; line-height: 1.5; }
+.detail-questions summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
+.detail-questions details p { margin-top: 16px; }
+.related-services { padding-bottom: 48px; }
+.related-services ul { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; list-style: none; padding: 0; margin: 28px 0 0; }
+.not-found { padding-top: 72px; padding-bottom: 96px; min-height: 65vh; }
+.not-found p:not(.section-label) { max-width: 550px; color: var(--muted); font-size: 18px; line-height: 1.7; margin-bottom: 28px; }
+
 @media (hover: hover) and (pointer: fine) {
   .nav a:hover::after { transform: scaleX(1); transform-origin: left; }
   .button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgb(23 103 141 / 12%); }
@@ -174,9 +214,10 @@ h2 { font-size: clamp(40px, 4.5vw, 64px); font-weight: 500; line-height: 1.08; l
   .hero h1 { font-size: clamp(48px, 6.5vw, 66px); }
   .hero-desktop-break { display: none; }
   .hero-lede { font-size: 17px; }
-  .hero-capabilities span + span { padding-left: 18px; }
+  .hero-capabilities > * + * { padding-left: 18px; }
   .hero-capabilities { grid-template-columns: repeat(3, 1fr); row-gap: 18px; font-size: 14px; }
-  .hero-capabilities span:nth-child(4) { border-left: 0; padding-left: 0; }
+  .hero-capabilities > :nth-child(4) { border-left: 0; padding-left: 0; }
+  .detail-scope { gap: 40px; }
 }
 
 @media (max-width: 680px) {
@@ -193,7 +234,7 @@ h2 { font-size: clamp(40px, 4.5vw, 64px); font-weight: 500; line-height: 1.08; l
   .button { padding: 12px 18px; font-size: 14px; }
   .text-link { font-size: 14px; }
   .hero-capabilities { grid-template-columns: 1fr 1fr; gap: 16px 20px; padding: 22px 0; font-size: 14px; }
-  .hero-capabilities span + span { border: 0; padding-left: 0; }
+  .hero-capabilities > * + * { border: 0; padding-left: 0; }
   .intro, .services { padding-top: 60px; padding-bottom: 60px; }
   .intro-content, .services-heading, .service-row, .contact-content { grid-template-columns: 1fr; gap: 26px; }
   .intro-content { margin-top: 26px; }
@@ -215,6 +256,16 @@ h2 { font-size: clamp(40px, 4.5vw, 64px); font-weight: 500; line-height: 1.08; l
   .footer-logo { width: 120px; }
   .legal { max-width: 190px; font-size: 12px; text-align: right; }
   .copyright { grid-column: 1 / -1; }
+  .detail-hero { padding-top: 20px; padding-bottom: 40px; }
+  .breadcrumbs { margin-bottom: 28px; font-size: 13px; }
+  .detail-hero h1 { font-size: clamp(43px, 10vw, 64px); }
+  .detail-summary { font-size: 18px; }
+  .detail-scope, .detail-questions { grid-template-columns: 1fr; gap: 28px; padding-bottom: 44px; }
+  .project-brief { padding: 24px; }
+  .project-brief h2 { font-size: 34px; }
+  .approach-columns { grid-template-columns: 1fr; gap: 26px; margin-top: 28px; }
+  .detail-approach { padding-top: 36px; padding-bottom: 44px; }
+  .related-services ul { grid-template-columns: 1fr; gap: 14px; }
 }
 
 @media (max-width: 370px) {
