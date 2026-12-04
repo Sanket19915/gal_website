@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="460" viewBox="0 0 560 460" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".8" fill="#cbd6da"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="460" fill="url(#grid)"/>
+  <path d="M361 190h27a16 16 0 0 0 16-16v-8m74 35v71M198 331v39h280v-31" stroke="#8ea6b0" stroke-width="1.5"/>
+  <circle cx="361" cy="190" r="4" fill="#147da9"/>
+  <circle cx="478" cy="241" r="4" fill="#147da9"/>
+  <rect x="20" y="70" width="340" height="262" rx="9" fill="#fff" stroke="#a9bcc5" stroke-width="1.5"/>
+  <path d="M20 109h340" stroke="#d7e1e5"/>
+  <circle cx="38" cy="90" r="3" fill="#a4b5bd"/>
+  <circle cx="50" cy="90" r="3" fill="#bdcbd1"/>
+  <circle cx="62" cy="90" r="3" fill="#d6dfe3"/>
+  <text x="106" y="95" fill="#536a75" font-family="monospace" font-size="13">application.ts</text>
+  <path d="m324 85 5 5-5 5m-9-10-5 5 5 5" stroke="#147da9" stroke-width="1.4"/>
+  <g font-family="monospace" font-size="13" fill="#a3b2ba" text-anchor="end">
+    <text x="45" y="142">1</text><text x="45" y="169">2</text><text x="45" y="196">3</text><text x="45" y="223">4</text><text x="45" y="250">5</text><text x="45" y="277">6</text><text x="45" y="304">7</text>
+  </g>
+  <path d="M57 123v190" stroke="#e5ebee"/>
+  <g font-family="monospace" font-size="13">
+    <text x="73" y="142" fill="#7c8c94">// Made for your business.</text>
+    <text x="73" y="169" fill="#147da9">const <tspan fill="#293f49">application = {</tspan></text>
+    <text x="90" y="196" fill="#526973">client: <tspan fill="#247a65">'web &amp; mobile'</tspan>,</text>
+    <text x="90" y="223" fill="#526973">services: <tspan fill="#247a65">'connected'</tspan>,</text>
+    <text x="90" y="250" fill="#526973">builtWith: <tspan fill="#247a65">'care'</tspan></text>
+    <text x="73" y="277" fill="#293f49">};</text>
+    <text x="73" y="304" fill="#147da9">export default <tspan fill="#293f49">application;</tspan></text>
+  </g>
+  <rect x="402" y="130" width="138" height="72" rx="7" fill="#e4eff4" stroke="#6fa5bd" stroke-width="1.5"/>
+  <path d="m420 156-6 6 6 6m10-12 6 6-6 6" stroke="#147da9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="450" y="169" fill="#245970" font-family="Arial, sans-serif" font-size="16">API</text>
+  <rect x="402" y="272" width="138" height="72" rx="7" fill="#fff" stroke="#a9bcc5" stroke-width="1.5"/>
+  <g stroke="#147da9" stroke-width="1.4">
+    <ellipse cx="424" cy="297" rx="9" ry="4"/>
+    <path d="M415 297v17c0 5 18 5 18 0v-17m-18 9c0 5 18 5 18 0"/>
+  </g>
+  <text x="446" y="313" fill="#3b5663" font-family="Arial, sans-serif" font-size="16">Data</text>
+  <rect x="129" y="354" width="138" height="33" rx="16.5" fill="#f3f4f3" stroke="#c4d0d6"/>
+  <text x="198" y="375" text-anchor="middle" fill="#536a75" font-family="Arial, sans-serif" font-size="13">Web &amp; mobile</text>
+  <text x="20" y="428" fill="#647b87" font-family="Arial, sans-serif" font-size="13">CODE / CONNECT / CREATE</text>
+  <path d="M230 423h310" stroke="#c4d0d6"/>
+</svg>
